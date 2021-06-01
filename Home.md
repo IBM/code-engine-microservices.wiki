@@ -33,13 +33,14 @@ IBM Cloud Code Engine is a managed serverless platform that can run both applica
 
 ![](https://github.com/IBM/code-engine-microservices/blob/main/img/architecture.png)
 
-1. The provided scripts build the Docker images of the Bee Travels microservices and deploy them to Code Engine.
-2. The IBM load generation tool generates traffic to the Bee Travels application running in Code Engine. The auto-scaling component of Code Engine adjusts the number of running instances of the application based on the amount of incoming traffic.
+1. The Code Engine build feature clones the Github repo and builds the container images for the different Bee Travels microservices in the repo based on the provided Dockerfiles.
+2. The newly built container images get pushed to repos on the provided image registry which in this case is Dockerhub.
+3. Code Engine applications are created for the Bee Travels microservices from the newly built container images on Dockerhub.
+4. The IBM load generation tool generates traffic to the Bee Travels application running in Code Engine. The auto-scaling component of Code Engine adjusts the number of running instances of the application based on the amount of incoming traffic.
 
 # Instructions
 
 1. Prerequisites
-2. Fork the repo
-3. Build Docker Images
-4. Deploy to Code Engine
-5. Generate Traffic
+2. Clone the repo
+3. Build and Deploy to Code Engine
+4. Generate Traffic
